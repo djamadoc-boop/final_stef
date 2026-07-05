@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ── SEO ── -->
+  <meta name="description" content="Boutique Brin de Stef — Boucles d'oreilles dès 6,90 €, bracelets dès 8,50 €. Bijoux artisanaux faits main en Provence, assemblés avec soin. Expédition 48h, livraison offerte dès 50 €.">
+  <title>Boutique | Brin de Stef — Bijoux Artisanaux Provence</title>
+  <link id="canonicalTag" rel="canonical" href="https://brindestef.fr/boutique.html">
+
+  <!-- ── Open Graph ── -->
+  <meta property="og:type"        content="website">
+  <meta property="og:title"       content="Boutique Brin de Stef — Bijoux Artisanaux Provence">
+  <meta property="og:description" content="Boucles d'oreilles dès 6,90 €, bracelets dès 8,50 €. Bijoux faits main en Provence, expédition 48h.">
+  <meta property="og:url"         content="https://brindestef.fr/boutique.html">
+  <meta property="og:image"       content="https://brindestef.fr/assets/img/android-chrome-512x512.png">
+  <meta property="og:locale"      content="fr_FR">
+  <meta property="og:site_name"   content="Brin de Stef">
+  <meta name="twitter:card"       content="summary_large_image">
+
+  <!-- ── PWA ── -->
+  <link rel="manifest"         href="/manifest.json">
+  <meta name="theme-color"     content="#D4AF37">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
+
+  <!-- ── Polices ── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <!-- ── Schema.org ── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Boutique Brin de Stef",
+    "description": "Collection complète de bijoux artisanaux faits main en Provence : boucles d'oreilles, bracelets. Prix à partir de 6,90 €.",
+    "url": "https://brindestef.fr/boutique.html",
+    "provider": { "@type": "Organization", "name": "Brin de Stef" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil",   "item": "https://brindestef.fr/" },
+      { "@type": "ListItem", "position": 2, "name": "Boutique",  "item": "https://brindestef.fr/boutique.html" }
+    ]
+  }
+  </script>
+
+  <!-- ── CSS + Tailwind ── -->
+  <link rel="stylesheet" href="assets/css/brindestef-public.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+
+  <!-- ── Service Worker ── -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(err => console.warn('[SW]', err));
+      });
+    }
+  </script>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Aller au contenu principal</a>
+
+  <!-- Bandeau promo -->
+  <div class="offer-banner" id="offerBanner" role="banner">
+    💡 -10% sur votre première commande avec le code <span>BIENVENUE10</span>
+    <button class="close-banner" id="closeBanner" aria-label="Fermer la bannière">✕</button>
+  </div>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar" id="navbar" aria-label="Navigation principale">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo" aria-label="Accueil Brin de Stef">Brin de <em>Stef</em></a>
+
+        <ul class="nav-links" role="list">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="boutique.html" class="active" aria-current="page">Boutique</a></li>
+          <li><a href="a-propos.html">Mon Histoire</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="compte.html" id="onlineStatus" class="nav-account-link" title="Mon Compte" aria-label="Mon compte">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span class="status-dot"></span>
+          </a>
+          <button class="nav-search-btn" id="searchBtn" aria-label="Rechercher" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+          <button class="nav-cart" id="cartBtn" aria-label="Voir mon panier" aria-controls="cartSidebar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+          </button>
+          <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav">
+            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobileNav" class="mobile-nav" aria-label="Menu mobile">
+        <a href="index.html">Accueil</a>
+        <a href="boutique.html" aria-current="page">Boutique</a>
+        <a href="a-propos.html">Mon Histoire</a>
+        <a href="contact.html">Contact</a>
+        <a href="compte.html">Mon Compte</a>
+      </nav>
+    </nav>
+  </header>
+
+  <!-- Recherche -->
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true"></div>
+  <div class="search-bar" id="searchBar" role="search" aria-label="Recherche">
+    <div class="search-bar-inner">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gray)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <label for="searchInput" class="sr-only">Rechercher un bijou</label>
+      <input type="search" id="searchInput" placeholder="Rechercher un bijou…" autocomplete="off">
+      <button class="search-close-btn" id="searchCloseBtn" aria-label="Fermer la recherche">Fermer</button>
+    </div>
+    <div class="search-results" id="searchResults" aria-live="polite"></div>
+  </div>
+
+  <!-- Panier -->
+  <div class="cart-overlay" id="cartOverlay" aria-hidden="true"></div>
+  <aside class="cart-sidebar" id="cartSidebar" aria-label="Votre panier">
+    <div class="cart-header">
+      <h2>🛒 Mon Panier</h2>
+      <button class="cart-close" id="cartClose" aria-label="Fermer le panier">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems" aria-live="polite"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total"><span>Total</span><span id="cartTotal">0,00 €</span></div>
+      <button class="checkout-btn" id="checkoutBtn">Passer la commande</button>
+      <div class="payment-placeholders">
+        <div class="payment-placeholder">💳 Stripe — CB sécurisée</div>
+        <div class="payment-placeholder">🔒 Paiement chiffré</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── CONTENU PRINCIPAL ── -->
+  <main id="main">
+
+    <!-- Vue liste boutique -->
+    <div id="shopView">
+      <header class="section-header">
+        <h1>Notre Collection</h1>
+        <p>Des bijoux raffinés pour illuminer votre quotidien</p>
+      </header>
+
+      <!-- GEO : faits chiffrés -->
+      <div class="geo-facts">
+        <p>
+          <strong>9 créations</strong> disponibles dès maintenant. Boucles d'oreilles de <strong>6,90 € à 8,90 €</strong>,
+          bracelets de <strong>8,50 € à 9,90 €</strong>. Tous les bijoux sont assemblés à la main en <strong>Provence</strong>.
+          Livraison <strong>4,90 €</strong>, offerte dès <strong>50 €</strong>. Stock mis à jour en temps réel.
+        </p>
+      </div>
+
+      <!-- Filtres -->
+      <div class="shop-filters" id="shopFilters" role="group" aria-label="Filtrer par catégorie">
+        <button class="filter-btn active" data-filter="all"      aria-pressed="true">Tout</button>
+        <button class="filter-btn"        data-filter="colliers" aria-pressed="false">Colliers</button>
+        <button class="filter-btn"        data-filter="bagues"   aria-pressed="false">Bagues</button>
+        <button class="filter-btn"        data-filter="bracelets"aria-pressed="false">Bracelets</button>
+        <button class="filter-btn"        data-filter="boucles"  aria-pressed="false">Boucles d'oreilles</button>
+      </div>
+
+      <section class="container" style="padding-top:24px;padding-bottom:80px;">
+        <p class="shop-results" id="shopResults" aria-live="polite">0 création</p>
+        <div class="products-grid" id="shopGrid" style="min-height:600px;" aria-label="Catalogue produits"></div>
+      </section>
+    </div>
+
+    <!-- Vue détail produit -->
+    <div id="productView" style="display:none;padding-bottom:80px;">
+      <div class="container">
+        <button id="backToShopBtn"
+                style="margin-top:28px;background:none;font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:8px;color:var(--gray);padding-bottom:10px;cursor:pointer;transition:color 0.2s;"
+                aria-label="Retour à la boutique">
+          ← Retour à la boutique
+        </button>
+        <article class="product-layout" id="productLayout"></article>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Zoom modal -->
+  <div class="zoom-modal" id="zoomModal" role="dialog" aria-label="Agrandissement de l'image" aria-modal="true">
+    <img id="zoomImg" src="" alt="Vue agrandie du bijou">
+    <button style="position:absolute;top:20px;right:20px;color:white;font-size:2rem;background:none;line-height:1;"
+            id="zoomCloseBtn" aria-label="Fermer le zoom">✕</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="notification" id="notification" role="status" aria-live="polite">
+    <span class="notif-icon" aria-hidden="true">✓</span>
+    <span id="notifText"></span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-title" aria-hidden="true">Brin de <em>Stef</em></div>
+          <p>Bijoux fins délicats faits main. Chaque pièce est une poésie unique, imaginée et assemblée avec cœur dans mon atelier niché en Provence.</p>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">La Collection</h2>
+          <ul>
+            <li><a href="boutique.html?cat=colliers">Colliers</a></li>
+            <li><a href="boutique.html?cat=bagues">Bagues</a></li>
+            <li><a href="boutique.html?cat=bracelets">Bracelets</a></li>
+            <li><a href="boutique.html?cat=boucles">Boucles d'oreilles</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">En savoir plus</h2>
+          <ul>
+            <li><a href="a-propos.html">Mon histoire</a></li>
+            <li><a href="contact.html">Me contacter</a></li>
+            <li><a href="cgv.html#livraison">Livraison &amp; Retours</a></li>
+            <li><a href="cgv.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">Légal</h2>
+          <ul>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="cgv.html">CGV</a></li>
+            <li><a href="cgv.html#rgpd">Données personnelles</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Brin de Stef. Tous droits réservés.</p>
+        <p class="footer-credit">Propulsé par <a href="https://dreadigital.fr" target="_blank" rel="noopener noreferrer" class="credit-link">Dréa Digital</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── Scripts ── -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="assets/js/main.js"      defer></script>
+  <script src="assets/js/products.js"  defer></script>
+  <script src="assets/js/cart.js"      defer></script>
+  <script src="assets/js/boutique.js"  defer></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('checkoutBtn')?.addEventListener('click', () => window.goToCheckout?.());
+      document.getElementById('backToShopBtn')?.addEventListener('click', () => window.hideProductDetail?.());
+      document.getElementById('zoomModal')?.addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) window.closeZoom?.();
+      });
+      document.getElementById('zoomCloseBtn')?.addEventListener('click', () => window.closeZoom?.());
+    });
+  </script>
+
+</body>
+</html>

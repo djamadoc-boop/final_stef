@@ -1,0 +1,36 @@
+{
+  "name": "Brin de Stef — Bijoux Artisanaux",
+  "short_name": "Brin de Stef",
+  "description": "Bijoux fins artisanaux assemblés à la main dans un atelier en Provence. Boucles d'oreilles à partir de 6,90 €, bracelets dès 8,50 €, expédition 48h.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#D4AF37",
+  "background_color": "#F5F5F5",
+  "lang": "fr",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    { "src": "assets/img/favicon-16x16.png",          "sizes": "16x16",   "type": "image/png" },
+    { "src": "assets/img/favicon-32x32.png",          "sizes": "32x32",   "type": "image/png" },
+    { "src": "assets/img/apple-touch-icon.png",       "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/img/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Boutique",
+      "url": "/boutique.html",
+      "description": "Voir toutes les créations",
+      "icons": [{ "src": "assets/img/favicon-32x32.png", "sizes": "32x32" }]
+    },
+    {
+      "name": "Mon Compte",
+      "url": "/compte.html",
+      "description": "Accéder à mon espace client",
+      "icons": [{ "src": "assets/img/favicon-32x32.png", "sizes": "32x32" }]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

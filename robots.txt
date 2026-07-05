@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /boutique.html
+Allow: /a-propos.html
+Allow: /contact.html
+Allow: /cgv.html
+Allow: /mentions-legales.html
+Allow: /assets/
+
+Disallow: /compte.html
+Disallow: /checkout.html
+Disallow: /commande-validee.html
+Disallow: /mot-de-passe-oublie.html
+Disallow: /nouveau-mot-de-passe.html
+Disallow: /sw.js
+Disallow: /manifest.json
+
+Sitemap: https://brindestef.fr/sitemap.xml

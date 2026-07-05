@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Contactez Brin de Stef pour toute question sur vos commandes, nos bijoux artisanaux ou une demande sur-mesure. Réponse sous 48h depuis la Provence.">
+  <title>Contact | Brin de Stef — Bijoux Artisanaux Provence</title>
+  <link rel="canonical" href="https://brindestef.fr/contact.html">
+
+  <meta property="og:type"        content="website">
+  <meta property="og:title"       content="Contactez Brin de Stef — Bijoux Artisanaux">
+  <meta property="og:description" content="Une question sur une commande ou un bijou ? Contactez l'atelier Brin de Stef. Réponse garantie sous 48h.">
+  <meta property="og:url"         content="https://brindestef.fr/contact.html">
+  <meta property="og:image"       content="https://brindestef.fr/assets/img/android-chrome-512x512.png">
+  <meta property="og:locale"      content="fr_FR">
+  <meta property="og:site_name"   content="Brin de Stef">
+  <meta name="twitter:card"       content="summary_large_image">
+
+  <link rel="manifest"         href="/manifest.json">
+  <meta name="theme-color"     content="#D4AF37">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact — Brin de Stef",
+    "description": "Formulaire de contact pour l'atelier Brin de Stef. Réponse sous 48h.",
+    "url": "https://brindestef.fr/contact.html",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "Brin de Stef",
+      "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "availableLanguage": "French", "hoursAvailable": "Mo-Fr 09:00-18:00" }
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://brindestef.fr/" },
+      { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://brindestef.fr/contact.html" }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="assets/css/brindestef-public.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(err => console.warn('[SW]', err));
+      });
+    }
+  </script>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Aller au contenu principal</a>
+
+  <div class="offer-banner" id="offerBanner" role="banner">
+    💡 -10% sur votre première commande avec le code <span>BIENVENUE10</span>
+    <button class="close-banner" id="closeBanner" aria-label="Fermer la bannière">✕</button>
+  </div>
+
+  <header>
+    <nav class="navbar" id="navbar" aria-label="Navigation principale">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo" aria-label="Accueil Brin de Stef">Brin de <em>Stef</em></a>
+        <ul class="nav-links" role="list">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="boutique.html">Boutique</a></li>
+          <li><a href="a-propos.html">Mon Histoire</a></li>
+          <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="compte.html" id="onlineStatus" class="nav-account-link" title="Mon Compte" aria-label="Mon compte">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span class="status-dot"></span>
+          </a>
+          <button class="nav-search-btn" id="searchBtn" aria-label="Rechercher" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+          <button class="nav-cart" id="cartBtn" aria-label="Voir mon panier" aria-controls="cartSidebar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+          </button>
+          <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav">
+            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <nav id="mobileNav" class="mobile-nav" aria-label="Menu mobile">
+        <a href="index.html">Accueil</a>
+        <a href="boutique.html">Boutique</a>
+        <a href="a-propos.html">Mon Histoire</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a href="compte.html">Mon Compte</a>
+      </nav>
+    </nav>
+  </header>
+
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true"></div>
+  <div class="search-bar" id="searchBar" role="search">
+    <div class="search-bar-inner">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gray)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <label for="searchInput" class="sr-only">Rechercher un bijou</label>
+      <input type="search" id="searchInput" placeholder="Rechercher un bijou…" autocomplete="off">
+      <button class="search-close-btn" id="searchCloseBtn" aria-label="Fermer">Fermer</button>
+    </div>
+    <div class="search-results" id="searchResults" aria-live="polite"></div>
+  </div>
+
+  <div class="cart-overlay" id="cartOverlay" aria-hidden="true"></div>
+  <aside class="cart-sidebar" id="cartSidebar" aria-label="Votre panier">
+    <div class="cart-header">
+      <h2>🛒 Mon Panier</h2>
+      <button class="cart-close" id="cartClose" aria-label="Fermer le panier">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems" aria-live="polite"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total"><span>Total</span><span id="cartTotal">0,00 €</span></div>
+      <button class="checkout-btn" id="checkoutBtn">Passer la commande</button>
+      <div class="payment-placeholders">
+        <div class="payment-placeholder">💳 Stripe — CB sécurisée</div>
+        <div class="payment-placeholder">🔒 Paiement chiffré</div>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main">
+
+    <header class="about-header">
+      <h1>Contactez-nous</h1>
+      <p>Une question sur un bijou, une commande ou une création sur-mesure ?</p>
+    </header>
+
+    <div class="geo-facts">
+      <p>
+        Réponse garantie sous <strong>48h</strong> (jours ouvrés). L'atelier est situé en <strong>Provence, France</strong>.
+        Pour les commandes : consultez votre espace client. Pour les retours : délai légal de <strong>14 jours</strong> après réception.
+      </p>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="contact-layout">
+
+          <!-- Infos -->
+          <div class="contact-info">
+            <h2 style="font-size:1.6rem;margin-bottom:24px;">Parlons-nous</h2>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </div>
+              <div>
+                <h3 style="font-family:'Lato',sans-serif;font-size:0.9rem;font-weight:700;margin-bottom:4px;">E-mail</h3>
+                <p style="color:var(--gray);font-size:0.88rem;">contact@brindestef.fr<br>Réponse sous 48h (jours ouvrés)</p>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <h3 style="font-family:'Lato',sans-serif;font-size:0.9rem;font-weight:700;margin-bottom:4px;">Atelier</h3>
+                <p style="color:var(--gray);font-size:0.88rem;">Provence-Alpes-Côte d'Azur<br>France</p>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <div>
+                <h3 style="font-family:'Lato',sans-serif;font-size:0.9rem;font-weight:700;margin-bottom:4px;">Horaires</h3>
+                <p style="color:var(--gray);font-size:0.88rem;">Lundi – Vendredi<br>9h – 18h (hors jours fériés)</p>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;padding:20px;background:var(--white);border-left:3px solid var(--gold);border-radius:4px;">
+              <p style="font-size:0.88rem;color:var(--gray);line-height:1.7;">
+                Pour les <strong>retours</strong>, utilisez le formulaire ci-contre en précisant votre numéro de commande.
+                Délai légal : <strong>14 jours</strong> à compter de la réception.
+              </p>
+            </div>
+          </div>
+
+          <!-- Formulaire -->
+          <div>
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contactNom">Votre prénom *</label>
+                  <input type="text" id="contactNom" name="nom" required
+                         autocomplete="given-name" placeholder="Marie">
+                </div>
+                <div class="form-group">
+                  <label for="contactEmail">E-mail *</label>
+                  <input type="email" id="contactEmail" name="email" required
+                         autocomplete="email" placeholder="marie@exemple.fr">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="contactSujet">Sujet</label>
+                <input type="text" id="contactSujet" name="sujet"
+                       placeholder="Question sur ma commande, retour, sur-mesure…">
+              </div>
+              <div class="form-group">
+                <label for="contactMessage">Votre message *</label>
+                <textarea id="contactMessage" name="message" rows="6" required
+                          placeholder="Bonjour, je souhaite…"></textarea>
+              </div>
+
+              <div id="contactConfirm" style="display:none;background:#f0fdf4;border:1px solid #86efac;padding:14px;border-radius:6px;margin-bottom:16px;color:#166534;font-size:0.88rem;">
+                ✅ Message envoyé ! Je reviens vers vous sous 48h.
+              </div>
+
+              <button type="submit" class="btn-black" style="width:auto;padding:14px 36px;">
+                Envoyer le message
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="notification" id="notification" role="status" aria-live="polite">
+    <span class="notif-icon" aria-hidden="true">✓</span>
+    <span id="notifText"></span>
+  </div>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-title" aria-hidden="true">Brin de <em>Stef</em></div>
+          <p>Bijoux fins délicats faits main. Chaque pièce est une poésie unique, imaginée et assemblée avec cœur dans mon atelier niché en Provence.</p>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">La Collection</h2>
+          <ul>
+            <li><a href="boutique.html?cat=colliers">Colliers</a></li>
+            <li><a href="boutique.html?cat=bagues">Bagues</a></li>
+            <li><a href="boutique.html?cat=bracelets">Bracelets</a></li>
+            <li><a href="boutique.html?cat=boucles">Boucles d'oreilles</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">En savoir plus</h2>
+          <ul>
+            <li><a href="a-propos.html">Mon histoire</a></li>
+            <li><a href="contact.html">Me contacter</a></li>
+            <li><a href="cgv.html#livraison">Livraison &amp; Retours</a></li>
+            <li><a href="cgv.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">Légal</h2>
+          <ul>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="cgv.html">CGV</a></li>
+            <li><a href="cgv.html#rgpd">Données personnelles</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Brin de Stef. Tous droits réservés.</p>
+        <p class="footer-credit">Propulsé par <a href="https://dreadigital.fr" target="_blank" rel="noopener noreferrer" class="credit-link">Dréa Digital</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="assets/js/main.js"     defer></script>
+  <script src="assets/js/products.js" defer></script>
+  <script src="assets/js/cart.js"     defer></script>
+  <script src="assets/js/contact.js"  defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('checkoutBtn')?.addEventListener('click', () => window.goToCheckout?.());
+    });
+  </script>
+
+</body>
+</html>

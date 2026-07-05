@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Merci pour votre commande ! | Brin de Stef</title>
+
+  <link rel="manifest"         href="/manifest.json">
+  <meta name="theme-color"     content="#D4AF37">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/brindestef-public.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(err => console.warn('[SW]', err));
+      });
+    }
+  </script>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Aller au contenu principal</a>
+
+  <header>
+    <nav class="navbar" id="navbar" aria-label="Navigation principale">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo" aria-label="Accueil Brin de Stef">Brin de <em>Stef</em></a>
+        <ul class="nav-links" role="list">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="boutique.html">Boutique</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="compte.html" class="nav-account-link" title="Mon Compte" aria-label="Mon compte">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+          </a>
+          <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav">
+            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <nav id="mobileNav" class="mobile-nav" aria-label="Menu mobile">
+        <a href="index.html">Accueil</a>
+        <a href="boutique.html">Boutique</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </nav>
+  </header>
+
+  <main id="main" style="flex:1;padding:40px 20px;">
+    <div class="success-card">
+
+      <div class="success-icon" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+
+      <h1>Merci pour votre commande !</h1>
+      <p>Votre paiement a bien été reçu. Un e-mail de confirmation vous a été envoyé.</p>
+
+      <div class="success-details">
+        <ul>
+          <li>📦 Votre bijou sera préparé avec soin dans mon atelier en Provence</li>
+          <li>🚚 Expédition sous <strong>48h</strong> ouvrées</li>
+          <li>✉️ Confirmation envoyée à : <strong id="confirmEmail">votre adresse e-mail</strong></li>
+          <li>🔖 Référence : <strong id="confirmRef">#—</strong></li>
+        </ul>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:center;">
+        <a href="boutique.html" class="hero-btn" style="display:inline-block;">
+          Continuer mes achats
+        </a>
+        <a href="compte.html" style="font-size:0.85rem;color:var(--gray);text-decoration:underline;">
+          Voir mes commandes
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="notification" id="notification" role="status" aria-live="polite">
+    <span class="notif-icon" aria-hidden="true">✓</span>
+    <span id="notifText"></span>
+  </div>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <p style="opacity:0.4;font-size:0.8rem;">© 2026 Brin de Stef. Tous droits réservés.</p>
+        <p class="footer-credit">Propulsé par <a href="https://dreadigital.fr" target="_blank" rel="noopener noreferrer" class="credit-link">Dréa Digital</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="assets/js/main.js"              defer></script>
+  <script src="assets/js/products.js"          defer></script>
+  <script src="assets/js/cart.js"              defer></script>
+  <script src="assets/js/commande-validee.js"  defer></script>
+
+</body>
+</html>

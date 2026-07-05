@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Finaliser ma commande | Brin de Stef</title>
+
+  <link rel="manifest"         href="/manifest.json">
+  <meta name="theme-color"     content="#D4AF37">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/brindestef-public.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(err => console.warn('[SW]', err));
+      });
+    }
+  </script>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Aller au contenu principal</a>
+
+  <!-- Header checkout minimaliste -->
+  <header style="background:white;border-bottom:1px solid var(--gray-light);padding:0 20px;">
+    <div style="max-width:1200px;margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between;">
+      <a href="index.html" class="nav-logo" aria-label="Retour à l'accueil Brin de Stef">Brin de <em>Stef</em></a>
+      <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--gray);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        Paiement sécurisé SSL
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+
+      <div style="padding:28px 0 12px;">
+        <a href="boutique.html" style="font-size:0.82rem;color:var(--gray);text-transform:uppercase;letter-spacing:1px;">
+          ← Retour à la boutique
+        </a>
+      </div>
+
+      <div class="checkout-layout">
+
+        <!-- ── Formulaire ── -->
+        <div>
+          <div class="checkout-form">
+            <h1 class="checkout-section-title">Vos coordonnées</h1>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="chkPrenom">Prénom *</label>
+                <input type="text" id="chkPrenom" required autocomplete="given-name" placeholder="Marie">
+              </div>
+              <div class="form-group">
+                <label for="chkNom">Nom</label>
+                <input type="text" id="chkNom" autocomplete="family-name" placeholder="Dupont">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="chkEmail">E-mail de confirmation *</label>
+              <input type="email" id="chkEmail" required autocomplete="email" placeholder="marie@exemple.fr">
+            </div>
+          </div>
+
+          <div class="checkout-form" style="margin-top:20px;">
+            <h2 class="checkout-section-title">Code promo</h2>
+            <div class="coupon-row">
+              <input type="text" id="chkCoupon" placeholder="BIENVENUE10" autocomplete="off"
+                     style="text-transform:uppercase;">
+              <button type="button" id="applyCouponBtn">Appliquer</button>
+            </div>
+          </div>
+
+          <button type="button" id="btnFinalizeOrder">
+            🔒 Payer ma commande
+          </button>
+
+          <p style="font-size:0.75rem;color:var(--gray);margin-top:12px;line-height:1.6;text-align:center;">
+            Vous serez redirigé vers la page de paiement sécurisé Stripe.<br>
+            En passant commande, vous acceptez nos <a href="cgv.html" style="text-decoration:underline;">CGV</a>.
+          </p>
+        </div>
+
+        <!-- ── Résumé commande ── -->
+        <div class="order-summary">
+          <h2>📦 Récapitulatif</h2>
+
+          <div id="checkoutItems" aria-live="polite">
+            <p style="color:var(--gray);font-size:0.88rem;">Chargement…</p>
+          </div>
+
+          <div class="order-totals" style="margin-top:20px;">
+            <div class="total-row">
+              <span>Sous-total</span>
+              <span id="chkSubtotal">—</span>
+            </div>
+            <div class="total-row" id="chkDiscountRow" style="display:none;color:var(--gold-dark);">
+              <span>Réduction (-10%)</span>
+              <span id="chkDiscount">—</span>
+            </div>
+            <div class="total-row">
+              <span>Livraison</span>
+              <span id="chkShipping">—</span>
+            </div>
+            <div class="total-row grand-total">
+              <span>Total TTC</span>
+              <span id="chkTotal">—</span>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;padding:14px;background:var(--white);border-radius:4px;font-size:0.8rem;color:var(--gray);line-height:1.6;">
+            🚚 <strong>Livraison offerte</strong> dès 50 € d'achat<br>
+            📦 Expédition sous <strong>48h</strong> depuis la Provence<br>
+            ↩ Retours acceptés sous <strong>14 jours</strong>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div class="notification" id="notification" role="status" aria-live="polite">
+    <span class="notif-icon" aria-hidden="true">✓</span>
+    <span id="notifText"></span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="assets/js/main.js"      defer></script>
+  <script src="assets/js/products.js"  defer></script>
+  <script src="assets/js/cart.js"      defer></script>
+  <script src="assets/js/checkout.js"  defer></script>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Mon Compte | Brin de Stef</title>
+  <link rel="canonical" href="https://brindestef.fr/compte.html">
+
+  <link rel="manifest"         href="/manifest.json">
+  <meta name="theme-color"     content="#D4AF37">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/brindestef-public.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(err => console.warn('[SW]', err));
+      });
+    }
+  </script>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Aller au contenu principal</a>
+
+  <!-- Header simplifié (pas de bannière, pas de panier) -->
+  <header class="header-simple">
+    <a href="index.html" class="nav-logo" aria-label="Retour à l'accueil Brin de Stef">
+      Brin de <em>Stef</em>
+    </a>
+    <nav style="margin-top:8px;display:flex;justify-content:center;gap:30px;" aria-label="Navigation secondaire">
+      <a href="index.html" style="font-size:0.82rem;text-transform:uppercase;letter-spacing:1px;color:var(--gray);">Accueil</a>
+      <a href="boutique.html" style="font-size:0.82rem;text-transform:uppercase;letter-spacing:1px;color:var(--gray);">Boutique</a>
+    </nav>
+  </header>
+
+  <main id="main" class="account-container">
+
+    <!-- ── SECTION NON CONNECTÉ ── -->
+    <div id="accountNoAuth">
+      <h1 class="account-title" style="margin-top:30px;">Mon Espace Client</h1>
+
+      <div class="auth-box">
+        <h2 class="auth-subtitle" style="font-family:'Playfair Display',serif;font-size:1.4rem;text-align:center;margin-bottom:6px;">Bienvenue</h2>
+        <p class="auth-subtitle">Connectez-vous pour retrouver vos commandes et votre profil.</p>
+
+        <!-- Tabs -->
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" role="tab" data-mode="login"    aria-selected="true">Se connecter</button>
+          <button class="auth-tab"        role="tab" data-mode="register" aria-selected="false">Créer un compte</button>
+        </div>
+
+        <!-- Panel Connexion -->
+        <div id="authPanelLogin" role="tabpanel">
+          <form id="formLogin" novalidate>
+            <div class="form-group">
+              <label for="loginEmail">E-mail</label>
+              <input type="email" id="loginEmail" required autocomplete="email" placeholder="marie@exemple.fr">
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Mot de passe</label>
+              <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn-black">Se connecter</button>
+            <p style="text-align:center;margin-top:16px;font-size:0.82rem;">
+              <a href="mot-de-passe-oublie.html" style="color:var(--gold-dark);text-decoration:underline;">Mot de passe oublié ?</a>
+            </p>
+          </form>
+        </div>
+
+        <!-- Panel Inscription -->
+        <div id="authPanelRegister" role="tabpanel" style="display:none;">
+          <form id="formRegister" novalidate>
+            <div class="form-group">
+              <label for="registerEmail">E-mail</label>
+              <input type="email" id="registerEmail" required autocomplete="email" placeholder="marie@exemple.fr">
+            </div>
+            <div class="form-group">
+              <label for="registerPassword">Mot de passe</label>
+              <input type="password" id="registerPassword" required autocomplete="new-password"
+                     placeholder="Minimum 8 caractères" minlength="8">
+            </div>
+            <button type="submit" class="btn-black">Créer mon compte</button>
+            <p style="font-size:0.78rem;color:var(--gray);margin-top:14px;text-align:center;line-height:1.6;">
+              En créant un compte, vous acceptez nos <a href="cgv.html" style="text-decoration:underline;">CGV</a>
+              et notre <a href="cgv.html#rgpd" style="text-decoration:underline;">politique de confidentialité</a>.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION CONNECTÉ ── -->
+    <div id="accountAuth" style="display:none;">
+      <h1 class="account-title" style="margin-top:30px;">Mon Espace Client</h1>
+      <p style="text-align:center;color:var(--gray);font-size:0.88rem;margin-bottom:30px;">
+        Connecté en tant que <strong id="accountEmail"></strong>
+      </p>
+
+      <div class="account-grid">
+
+        <!-- Profil -->
+        <div class="account-card">
+          <h3>Mon Profil</h3>
+          <form id="formProfile" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="profilePrenom">Prénom</label>
+                <input type="text" id="profilePrenom" autocomplete="given-name">
+              </div>
+              <div class="form-group">
+                <label for="profileNom">Nom</label>
+                <input type="text" id="profileNom" autocomplete="family-name">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="profileTel">Téléphone</label>
+              <input type="tel" id="profileTel" autocomplete="tel" placeholder="+33 6 00 00 00 00">
+            </div>
+            <button type="submit" class="btn-black" style="width:auto;padding:12px 28px;">
+              Enregistrer
+            </button>
+          </form>
+          <button class="btn-logout" id="btnLogout" type="button">Se déconnecter</button>
+        </div>
+
+        <!-- Commandes -->
+        <div class="account-card">
+          <h3>Mes Commandes</h3>
+          <div class="order-history-list" id="ordersList">
+            <p style="color:var(--gray);font-size:0.88rem;">Chargement…</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <div class="notification" id="notification" role="status" aria-live="polite">
+    <span class="notif-icon" aria-hidden="true">✓</span>
+    <span id="notifText"></span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="assets/js/main.js"   defer></script>
+  <script src="assets/js/compte.js" defer></script>
+
+</body>
+</html>
